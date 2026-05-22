@@ -1,0 +1,27 @@
+{
+  "description": "Expected anomalies for transactions.csv evaluation harness",
+  "malformed_rows": [
+    { "transaction_id": "TX9999", "reason": "Non-numeric amount: 'N/A'" }
+  ],
+  "duplicates": [
+    { "transaction_id": "TX1118", "duplicate_of": "TX1119", "reason": "Same merchant (BOL.COM B.V.), date (2025-10-14), amount (-67.50)" },
+    { "transaction_id": "TX1119", "duplicate_of": "TX1118", "reason": "Same merchant (BOL.COM B.V.), date (2025-10-14), amount (-67.50)" }
+  ],
+  "outliers": [
+    { "transaction_id": "TX1123", "reason": "GUCCI AMSTERDAM -€420.00 significantly above shopping/typical spend" },
+    { "transaction_id": "TX1120", "reason": "RESTAURANT VINKELES -€284.00 high dining_out expense" },
+    { "transaction_id": "TX1021", "reason": "MEDIAMARKT -€236.38 high for electronics category" },
+    { "transaction_id": "TX1105", "reason": "MEDIAMARKT -€229.34 high for electronics category" }
+  ],
+  "new_merchants": [
+    "GUCCI AMSTERDAM", "RESTAURANT VINKELES", "THAI SNACKBAR",
+    "STARBUCKS LEIDSE", "ACME CORP PAYROLL"
+  ],
+  "income": [
+    { "transaction_id": "TX1001", "amount": 3200.00, "merchant": "ACME CORP PAYROLL" }
+  ],
+  "low_confidence": [
+    { "transaction_id": "TX1121", "merchant": "LYF*38291", "reason": "Payment-processor prefix, ambiguous" },
+    { "transaction_id": "TX1122", "merchant": "LYF*47102", "reason": "Payment-processor prefix, ambiguous" }
+  ]
+}
